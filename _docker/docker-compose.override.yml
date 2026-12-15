@@ -1,0 +1,80 @@
+# Copyright (c) 2025 Ekkodale GmbH. All rights reserved.
+#
+# This file is part of the gaeco platform system.
+#
+# Use of this file is governed by the terms of the license
+# in LICENSE.md at the root of this repository.
+# Unauthorized copying, modification, distribution, or use of this file,
+# via any medium, is strictly prohibited except as expressly permitted
+# under that license.
+
+# ============================================================================
+# Docker Compose Override - Local Development
+# ============================================================================
+# Local deltas on top of docker-compose.yml: published host ports, http/localhost URLs and
+# build-from-source. `docker compose up` merges this file with docker-compose.yml:
+#   docker compose --env-file .env up -d --build
+# ============================================================================
+name: iot-mqtt
+services:
+  iot-mqtt-postgres:
+    restart: "no"
+    ports:
+      - "127.0.0.1:5494:5432"
+
+  iot-mqtt-mosquitto:
+    restart: "no"
+    ports:
+      # Local only: lets a simulator, the e2e test or MQTT Explorer on the host reach the broker.
+      - "127.0.0.1:1883:1883"
+
+  # No bind mount of ../Server/Simulator/scenarios here: this override is merged into the local App Registry
+  # package, which rejects host paths with '..'. The image ships Server/Simulator/scenarios/*.json in
+  # /app/scenarios; to try a scenario without a rebuild, mount it in a file of your own (local-e2e:
+  # apps/IoT-MQTT.local.yml).
+  iot-mqtt-simulator:
+    build:
+      # Repository root: the simulator builds Server/Sparkplug.
+      context: ..
+      dockerfile: Server/Simulator/Dockerfile
+    restart: "no"
+    environment:
+      SIMULATOR_SCENARIOS: /app/scenarios/local-hq.json
+
+  iot-mqtt-server:
+    build:
+      context: ..
+      dockerfile: Server/Api/Dockerfile
+      secrets:
+        - nugetconfig
+    restart: "no"
+    ports:
+      - "127.0.0.1:5684:80"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+      # Metadata/JWKS from inside the network, issuer as the browser sees Keycloak (F1).
+      Keycloak__ServerUrl: ${KEYCLOAK_URL}
+      Keycloak__Authority: http://${KEYCLOAK_SERVER_HOSTNAME}/realms/${KEYCLOAK_REALM}
+
+  iot-mqtt-client:
+    build:
+      context: ../Client
+      dockerfile: _docker/Dockerfile
+    restart: "no"
+    ports:
+      - "127.0.0.1:3184:80"
+    environment:
+      VITE_API_URL: http://localhost:5684
+
+  iot-mqtt-viewer:
+    build:
+      context: ../Client
+      dockerfile: _docker/Dockerfile
+    restart: "no"
+    environment:
+      VITE_API_URL: http://localhost:5684
+
+secrets:
+  nugetconfig:
+    # The NuGet config next to this file. Git-ignored, so create it from nuget.config.example once per clone.
+    file: ./nuget.config

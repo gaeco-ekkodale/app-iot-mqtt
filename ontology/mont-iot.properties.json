@@ -1,0 +1,37 @@
+{
+  "_comment": "Single source of class and properties of mont:IotDataPoint. Read by tools/MontIot/generate_mont_iot_ttl.py (mont-iot.ttl) and tools/MontIotGuideline (mont-iot.guideline). Must match Server/Domain/Iot/IotVocabulary.cs.",
+  "classification": {
+    "iri": "https://gaeco.ekkodale.com/ontology/mont#IotDataPoint",
+    "code": "IotDataPoint",
+    "name": "IoT Data Point"
+  },
+  "properties": [
+    { "iri": "https://gaeco.ekkodale.com/ontology/mont/IotDataPoint/Name", "name": "Name", "type": "string", "required": true,
+      "description": "Anzeigename: Device / Metrik (InstanceNaming)." },
+    { "iri": "https://gaeco.ekkodale.com/ontology/mont#iotGroupId", "name": "Group ID", "type": "string", "required": true,
+      "description": "Sparkplug group_id (Liegenschaft/Gebaeude)." },
+    { "iri": "https://gaeco.ekkodale.com/ontology/mont#iotEdgeNodeId", "name": "Edge Node ID", "type": "string", "required": true,
+      "description": "Sparkplug edge_node_id (Gateway)." },
+    { "iri": "https://gaeco.ekkodale.com/ontology/mont#iotDeviceId", "name": "Device ID", "type": "string", "required": false,
+      "description": "Sparkplug device_id (Sensor/Geraet); leer fuer Metriken des Edge Nodes." },
+    { "iri": "https://gaeco.ekkodale.com/ontology/mont#iotMetricName", "name": "Metric", "type": "string", "required": true,
+      "description": "Name der Sparkplug-Metrik. Knoten-ID = UUIDv5(group_id/edge_node_id/device_id/metric)." },
+    { "iri": "https://gaeco.ekkodale.com/ontology/mont#iotDataType", "name": "Data Type", "type": "string", "required": true,
+      "description": "Sparkplug-Datentyp aus der Birth-Nachricht (Double, Boolean, Int32, ...)." },
+    { "iri": "https://gaeco.ekkodale.com/ontology/mont#iotUnit", "name": "Unit", "type": "string", "required": false,
+      "description": "Einheit (Metrik-Property engUnit), z. B. degC, %, ppm, kWh." },
+    { "iri": "https://gaeco.ekkodale.com/ontology/mont#iotLastValue", "name": "Last Value", "type": "string", "required": false,
+      "description": "Letzter Wert, gedrosselt geschrieben (hoechstens einmal je Intervall, Totband). Verlauf nur in der App." },
+    { "iri": "https://gaeco.ekkodale.com/ontology/mont#iotLastValueTimestamp", "name": "Last Value Timestamp", "type": "string", "required": false,
+      "description": "Zeitstempel des letzten Werts (ISO 8601, UTC)." },
+    { "iri": "https://gaeco.ekkodale.com/ontology/mont#iotStatus", "name": "Status", "type": "enum", "required": true,
+      "description": "online (nach Birth), offline (nach Death), not assigned (kein Zielknoten, ohne isAbout-Kante).",
+      "items": [
+        { "name": "online", "label": "online" },
+        { "name": "offline", "label": "offline" },
+        { "name": "not assigned", "label": "nicht zugeordnet" }
+      ] },
+    { "iri": "https://gaeco.ekkodale.com/ontology/mont#iotProtocol", "name": "Protocol", "type": "string", "required": true,
+      "description": "Herkunft des Datenpunkts, sparkplug-b." }
+  ]
+}

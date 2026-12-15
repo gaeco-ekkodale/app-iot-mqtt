@@ -1,0 +1,21 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Sparkplug B 3.0 (spBv1.0) codec, shared by the host application (Server/Api) and the edge node
+    simulator (Server/Simulator/). Own decoder on the Eclipse Tahu protobuf definition instead of SparkplugNet
+    (decision in README.md, PBI 10015).
+  -->
+
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" Version="3.37.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.86.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Protobuf Include="Protos\sparkplug_b.proto" GrpcServices="None" Access="Public" />
+  </ItemGroup>
+
+</Project>

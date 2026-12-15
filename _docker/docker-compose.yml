@@ -1,0 +1,192 @@
+# Copyright (c) 2025 Ekkodale GmbH. All rights reserved.
+#
+# This file is part of the gaeco platform system.
+#
+# Use of this file is governed by the terms of the license
+# in LICENSE.md at the root of this repository.
+# Unauthorized copying, modification, distribution, or use of this file,
+# via any medium, is strictly prohibited except as expressly permitted
+# under that license.
+
+# IoT-MQTT - sensor data via MQTT Sparkplug B, linked to sensors, spaces, storeys and buildings of the gaeco
+# graph (UC-12). Service names are part of the contract (docs/developer/01-architecture.md): the AppOrchestrator
+# registers the client by its labels. Broker and simulator are part of the package so the app runs without
+# hardware (PBI 10017); for real gateways point IOTMQTT_MQTT_HOST at their broker (the simulator only ever
+# talks to the package broker).
+services:
+  # --------------------------------------------------------------------------
+  # PostgreSQL of the IoT-MQTT service (data points, value history, graph and use case projections)
+  # --------------------------------------------------------------------------
+  iot-mqtt-postgres:
+    image: postgres:18
+    restart: unless-stopped
+    environment:
+      POSTGRES_PASSWORD: ${IOTMQTT_POSTGRES_PASSWORD}
+      POSTGRES_USER: iotmqtt
+      POSTGRES_DB: iotmqtt
+    volumes:
+      # Long "type: bind" form so `docker compose config --no-path-resolution` keeps the source intact.
+      - type: bind
+        source: ${VOLUME_BASE_PATH}/iotmqtt/postgres/
+        target: /var/lib/postgresql
+        bind:
+          create_host_path: true
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD", "pg_isready", "-q", "-h", "127.0.0.1", "-d", "iotmqtt", "-U", "iotmqtt"]
+      interval: 10s
+      timeout: 5s
+      retries: 50
+      start_period: 30s
+
+  # --------------------------------------------------------------------------
+  # MQTT broker of the mock setup (Eclipse Mosquitto). Anonymous access on the internal network only:
+  # never publish its port outside a developer machine (UC-12 NFR security). The config is written at
+  # start because a package carries no extra files. max_packet_size: 256 KiB payload (Mqtt__MaxPayloadBytes of
+  # the server) plus room for the topic; a client sending more is disconnected.
+  # --------------------------------------------------------------------------
+  iot-mqtt-mosquitto:
+    image: eclipse-mosquitto:2.0.23
+    restart: unless-stopped
+    entrypoint: ["sh", "-c"]
+    command:
+      - >-
+        printf 'listener 1883\nallow_anonymous true\npersistence false\nmax_packet_size 266240\nlog_dest stdout\nlog_type error\nlog_type warning\nlog_type notice\n'
+        > /mosquitto/config/mosquitto.conf && exec /usr/sbin/mosquitto -c /mosquitto/config/mosquitto.conf
+    networks:
+      - internal
+    healthcheck:
+      test: ["CMD-SHELL", "mosquitto_sub -h localhost -t '$$SYS/broker/uptime' -C 1 -W 3 > /dev/null"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  # --------------------------------------------------------------------------
+  # Sparkplug B edge node simulator, a demo component: mock values of the configured scenarios
+  # (SIMULATOR_SCENARIOS of the image: /app/scenarios/ekkodale-hq.json; empty = off). It publishes only to
+  # the package broker, never to IOTMQTT_MQTT_HOST: with real gateways on a site broker its mock values
+  # cannot reach the server.
+  # --------------------------------------------------------------------------
+  iot-mqtt-simulator:
+    image: ${IMAGE_BASE_PATH}/iot-mqtt-simulator:${IOTMQTT_SIMULATOR_TAG}
+    restart: unless-stopped
+    environment:
+      MQTT_HOST: iot-mqtt-mosquitto
+      MQTT_PORT: 1883
+    networks:
+      - internal
+    depends_on:
+      iot-mqtt-mosquitto:
+        condition: service_healthy
+
+  iot-mqtt-server:
+    image: ${IMAGE_BASE_PATH}/iot-mqtt-server:${IOTMQTT_SERVER_TAG}
+    restart: unless-stopped
+    environment:
+      ASPNETCORE_ENVIRONMENT: Production
+      # Memory: workstation GC that compacts sooner, a heap limit as a safety net, two malloc arenas
+      # (librdkafka's threads leave freed memory in each).
+      DOTNET_gcServer: "0"
+      DOTNET_GCConserveMemory: "5"
+      DOTNET_GCHeapHardLimit: "0x20000000"
+      DOTNET_TieredPGO: "0"
+      MALLOC_ARENA_MAX: "2"
+      Database__Host: iot-mqtt-postgres
+      Database__Port: 5432
+      Database__Name: iotmqtt
+      Database__User: iotmqtt
+      Database__Password: ${IOTMQTT_POSTGRES_PASSWORD}
+      # Keycloak - issuer (token "iss", public address) and metadata/JWKS address stay separate
+      # (local-e2e FINDINGS F1).
+      Keycloak__ServerUrl: https://${KEYCLOAK_SERVER_HOSTNAME}
+      Keycloak__Realm: ${KEYCLOAK_REALM}
+      Keycloak__Authority: https://${KEYCLOAK_SERVER_HOSTNAME}/realms/${KEYCLOAK_REALM}
+      # The client app-iot-mqtt; the platform host sets the secret on the client (label app.client.secret).
+      KEYCLOAK_CLIENT_ID: app-iot-mqtt
+      KEYCLOAK_CLIENT_SECRET: ${KEYCLOAK_CLIENT_SECRET}
+      # Kafka: reads the use cases and their graph, writes its inbox, logged in as the client.
+      Kafka__Address: ${KAFKA_ADDRESS}
+      Kafka__TokenEndpoint: ${KEYCLOAK_URL}/realms/${KEYCLOAK_REALM}/protocol/openid-connect/token
+      # MQTT - broker and Sparkplug host id (edge nodes wait for spBv1.0/STATE/<host id>).
+      Mqtt__Host: ${IOTMQTT_MQTT_HOST}
+      Mqtt__Port: ${IOTMQTT_MQTT_PORT}
+      Mqtt__Username: ${IOTMQTT_MQTT_USERNAME}
+      Mqtt__Password: ${IOTMQTT_MQTT_PASSWORD}
+      Mqtt__HostId: ${IOTMQTT_HOST_ID}
+      # Throttle of the last value (Throttle__*) and history retention (History__*): appsettings.json.
+    networks:
+      - internal
+      - gaeco-network
+      - traefik-proxy
+    depends_on:
+      iot-mqtt-postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/localhost/80 && echo -e 'GET /health HTTP/1.1\\r\\nHost: localhost\\r\\nConnection: close\\r\\n\\r\\n' >&3 && cat <&3 | grep -q '200 OK'"]
+      interval: 10s
+      timeout: 5s
+      retries: 50
+    labels:
+      # The client app-iot-mqtt: Kafka access and the inbox to the event router, see the PluginHost's
+      # app registration. Its plugins below carry the same name.
+      - "app.client=app-iot-mqtt"
+      - "app.client.secret=${KEYCLOAK_CLIENT_SECRET}"
+      - "app.client.kafka=true"
+      - "app.client.inbox=true"
+      - "traefik.enable=true"
+      - "traefik.docker.network=traefik-proxy"
+      - "traefik.http.routers.${STACK_NAME}-server.rule=Host(`iotmqtt.api.${DOMAIN}`)"
+      - "traefik.http.routers.${STACK_NAME}-server.entrypoints=https"
+      - "traefik.http.routers.${STACK_NAME}-server.tls.certresolver=letsencrypt"
+      - "traefik.http.services.${STACK_NAME}-server.loadbalancer.server.port=80"
+
+  # --------------------------------------------------------------------------
+  # Micro-frontend "IoT-MQTT" (data points, assignment): the menu entry. The AppOrchestrator reports the
+  # labels to the PluginHost. No depends_on the server: the entry stays while the server restarts.
+  # --------------------------------------------------------------------------
+  iot-mqtt-client:
+    image: ${IMAGE_BASE_PATH}/iot-mqtt-client:${IOTMQTT_CLIENT_TAG}
+    restart: unless-stopped
+    environment:
+      VITE_API_URL: https://iotmqtt.api.${DOMAIN}
+      VITE_IOTMQTT_PATH: ${IOTMQTT_MOUNT_ROUTE}
+    networks:
+      - gaeco-network
+    labels:
+      "app.client": "app-iot-mqtt"
+      "app.mfe.displayName": "IoT-MQTT"
+      "app.mfe.description": "Sensordaten über MQTT Sparkplug B: Datenpunkte an Sensoren, Räume und Gebäude hängen, Messwerte und Verlauf"
+      "app.mfe.iconPath": "/iotmqtt.svg"
+      "app.mfe.entrypointPath": "/assets/remoteEntry.js"
+      "app.mfe.exposedModule": "IotApp"
+      "app.mfe.route": "${IOTMQTT_MOUNT_ROUTE}"
+
+  # --------------------------------------------------------------------------
+  # Viewer "Messwerte" in the PluginHost's viewer bar: values and history of the data points of the selected
+  # sensor, space, storey or building (and of a data point itself). Same image as the app.
+  # --------------------------------------------------------------------------
+  iot-mqtt-viewer:
+    image: ${IMAGE_BASE_PATH}/iot-mqtt-client:${IOTMQTT_CLIENT_TAG}
+    restart: unless-stopped
+    environment:
+      VITE_API_URL: https://iotmqtt.api.${DOMAIN}
+      VITE_IOTMQTT_PATH: ${IOTMQTT_MOUNT_ROUTE}
+    networks:
+      - gaeco-network
+    labels:
+      "app.client": "app-iot-mqtt"
+      "app.mfe.entrypointPath": "/assets/remoteEntry.js"
+      "app.mfe.exposedModule": "IotViewer"
+      "app.mfe.viewer.title": "Messwerte"
+      "app.mfe.viewer.classifications": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSensor*,https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSpace,https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuildingStorey,https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcBuilding,https://ibpdi.org/ontology/2.0/Building,https://gaeco.ekkodale.com/ontology/mont#IotDataPoint"
+      "app.mfe.viewer.indicator": "incoming:https://gaeco.ekkodale.com/ontology/mont#isAbout"
+
+networks:
+  internal:
+  gaeco-network:
+    name: ${ENVIRONMENT_NETWORK}
+    external: true
+  traefik-proxy:
+    name: ${TRAEFIK_NETWORK}
+    external: true

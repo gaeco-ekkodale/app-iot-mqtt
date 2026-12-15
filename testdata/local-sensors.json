@@ -1,0 +1,132 @@
+{
+  "useCase": "Demo",
+  "useCaseId": "f2b985d3-3388-4bed-8d8d-f4bc3c1a1831",
+  "sensors": [
+    {
+      "code": "R6-T",
+      "id": "92c1f387-24f7-534e-a42e-5d49081d4dbb",
+      "name": "Raum 6 Temperatur/Feuchte",
+      "classification": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSensor",
+      "globalId": "90FBA7ED776752F897E762",
+      "description": "Raumklima: Temperatur und relative Feuchte",
+      "place": {
+        "kind": "space",
+        "name": "6",
+        "id": "ecf121ff-7afc-48df-9bc3-72fc5dab6c80"
+      }
+    },
+    {
+      "code": "R6-CO2",
+      "id": "54b07421-064d-50e8-8251-923056e0a9fb",
+      "name": "Raum 6 CO2",
+      "classification": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSensor",
+      "globalId": "29E96F160050588DBF2136",
+      "description": "Luftqualitaet: CO2",
+      "place": {
+        "kind": "space",
+        "name": "6",
+        "id": "ecf121ff-7afc-48df-9bc3-72fc5dab6c80"
+      }
+    },
+    {
+      "code": "R6-MULTI",
+      "id": "17e94bee-9362-5c78-bd3d-aeffaabfb012",
+      "name": "Raum 6 Multisensor",
+      "classification": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSensor",
+      "globalId": "1A7F7CF5A89859D4A03DD3",
+      "description": "Temperatur, Feuchte, CO2",
+      "place": {
+        "kind": "space",
+        "name": "6",
+        "id": "ecf121ff-7afc-48df-9bc3-72fc5dab6c80"
+      }
+    },
+    {
+      "code": "R6-FOD",
+      "id": "782b4ea7-20f5-5b74-b956-294dfbcb641f",
+      "name": "Raum 6 Praesenz",
+      "classification": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSensorFOREIGNOBJECTDETECTIONSENSOR",
+      "globalId": "6FDBF3E06907514FA4EF80",
+      "description": "Praesenzmelder (foreign object detection)",
+      "place": {
+        "kind": "space",
+        "name": "6",
+        "id": "ecf121ff-7afc-48df-9bc3-72fc5dab6c80"
+      }
+    },
+    {
+      "code": "R7-T",
+      "id": "4fd1cc89-f1ed-5e69-a0ca-01b2a1e02cf5",
+      "name": "Raum 5 Temperatur/Feuchte",
+      "classification": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSensor",
+      "globalId": "A4EB8011AFBF5AE3845E46",
+      "description": "Raumklima: Temperatur und relative Feuchte",
+      "place": {
+        "kind": "space",
+        "name": "5",
+        "id": "b278c0a1-6dca-4e66-8975-8d1615f8e5b9"
+      }
+    },
+    {
+      "code": "R7-CO2",
+      "id": "1e2e2902-fe70-5c28-b169-d0790fa6e3b2",
+      "name": "Raum 5 CO2",
+      "classification": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSensor",
+      "globalId": "4D2A6CEEBAB956FBBE2B03",
+      "description": "Luftqualitaet: CO2",
+      "place": {
+        "kind": "space",
+        "name": "5",
+        "id": "b278c0a1-6dca-4e66-8975-8d1615f8e5b9"
+      }
+    },
+    {
+      "code": "R8-MULTI",
+      "id": "989be128-d492-5405-9cfe-a54cd8ff555f",
+      "name": "Raum 8 Multisensor",
+      "classification": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSensor",
+      "globalId": "C35C231A798954B6A0C730",
+      "description": "Temperatur, Feuchte, CO2",
+      "place": {
+        "kind": "space",
+        "name": "8",
+        "id": "23a3bc37-5db7-4c93-8e01-b81c266eb42b"
+      }
+    },
+    {
+      "code": "E0-FLUR",
+      "id": "ad2e9ee7-4a9d-5268-ba2b-c575495894e1",
+      "name": "Ebene 0 Flur",
+      "classification": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSensor",
+      "globalId": "291B82673D4F5891A12562",
+      "description": "Flursensor am Geschoss",
+      "place": {
+        "kind": "storey",
+        "name": "Ebene 0",
+        "id": "15c7ffff-25d3-4874-8bda-22e65a11dcde"
+      }
+    },
+    {
+      "code": "HQ-AUSSEN",
+      "id": "c8f0c34b-793e-5194-b4ed-8e415274e172",
+      "name": "Aussenfuehler",
+      "classification": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSensor",
+      "globalId": "D0ED5CB7525A547A871D2B",
+      "description": "Aussentemperatur am Gebaeude",
+      "place": {
+        "kind": "building",
+        "name": "ekkodale Headquarter",
+        "id": "7656f665-4fac-4d80-b835-2c64a5e731e7"
+      }
+    },
+    {
+      "code": "LAGER",
+      "id": "6ee67646-9542-5af5-9457-5e5b10b78315",
+      "name": "Lager ohne Ort",
+      "classification": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSensor",
+      "globalId": "75575299DB1859CC99CA6D",
+      "description": "Sensor ohne Verortung",
+      "place": null
+    }
+  ]
+}
