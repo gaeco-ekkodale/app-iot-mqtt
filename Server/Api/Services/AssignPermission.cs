@@ -18,7 +18,7 @@ using Microsoft.Extensions.Options;
 namespace Gaeco.IotMqtt.Api.Services;
 
 /// <summary>
-/// Whether a user may assign data points in a use case (UC-12 A1): the user's groups (claim <c>groups</c>, resolved
+/// Whether a user may assign data points in a use case: the user's groups (claim <c>groups</c>, resolved
 /// against the access projection) need Write on every property of <c>mont:IotDataPoint</c> there. The event router
 /// checks only the rights of the app in the use case; the app checks the user, so nobody assigns through the rights
 /// of the app.

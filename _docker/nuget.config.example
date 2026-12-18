@@ -4,10 +4,11 @@
   (docker-compose.override.yml). Copy this file to nuget.config; nuget.config here is git-ignored.
 
   Every source listed here has to be reachable AND authenticated: inside the build container a
-  single source NuGet cannot load fails the whole restore. The Gaeco.* and Guideline.* packages come
-  from the gaeco feed, which needs a GitHub token with read:packages.
+  single source NuGet cannot load fails the whole restore. The Gaeco.* packages come from the gaeco
+  feed, which needs a GitHub token with read:packages. Guideline.Model, which only the guideline
+  generator in tools/ needs, is not published there yet.
 
-  CI does not use this file: the pipelines build through Nuke and never read the compose secrets.
+  The CI build does not use this file.
 -->
 <configuration>
   <packageSources>

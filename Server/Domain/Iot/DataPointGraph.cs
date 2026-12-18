@@ -28,10 +28,10 @@ public sealed record GraphPlan(
 }
 
 /// <summary>
-/// Plans the graph events of one data point (UC-12 5.1 steps 2-3 and 6). Only the data point node and its
-/// own <c>mont:isAbout</c> edge are ever written (BR-02): the target appears only as the object of the edge.
+/// Plans the graph events of one data point. Only the data point node and its
+/// own <c>mont:isAbout</c> edge are ever written: the target appears only as the object of the edge.
 /// Idempotent: values the graph already has are not sent again, so a repeated birth or a replay of the
-/// broker sends nothing (BR-01, T8).
+/// broker sends nothing.
 /// </summary>
 public static class DataPointGraph
 {
@@ -168,7 +168,7 @@ public static class DataPointGraph
 }
 
 /// <summary>
-/// When the last value goes to the graph (UC-12 BR-04): at most once per interval per data point, and only
+/// When the last value goes to the graph: at most once per interval per data point, and only
 /// when it moved more than the deadband since the value the graph has (any change for non-numeric values).
 /// </summary>
 public sealed record LastValuePolicy(TimeSpan Interval, double Deadband)

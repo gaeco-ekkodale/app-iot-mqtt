@@ -15,7 +15,7 @@ namespace Gaeco.IotMqtt.Sparkplug;
 
 /// <summary>
 /// A decoded Sparkplug payload, independent of the wire format. What the host application works with:
-/// a different payload convention only needs another <see cref="ISparkplugDecoder"/> (UC-12 BR-08).
+/// a different payload convention only needs another <see cref="ISparkplugDecoder"/>.
 /// </summary>
 /// <param name="Timestamp">Payload timestamp (send time).</param>
 /// <param name="Seq">Sequence number 0-255; absent in NDEATH.</param>

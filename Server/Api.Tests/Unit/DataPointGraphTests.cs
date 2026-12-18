@@ -15,7 +15,7 @@ using Gaeco.Graph.Contracts;
 
 namespace Gaeco.IotMqtt.Api.Tests.Unit;
 
-/// <summary>Node ids (UC-12 T1), the event planner (BR-01, BR-02) and the throttle (BR-04).</summary>
+/// <summary>Node ids, the event planner and the throttle.</summary>
 public class DataPointGraphTests
 {
     private static readonly DateTimeOffset T = new(2026, 11, 9, 12, 0, 0, TimeSpan.Zero);
@@ -41,7 +41,7 @@ public class DataPointGraphTests
     };
 
     [Fact]
-    public void T1_same_metric_same_node_id()
+    public void Same_metric_same_node_id()
     {
         var a = IotVocabulary.NodeId("hq", "gw01", "sensor-01", "Temperature");
         a.ShouldBe(IotVocabulary.NodeId("hq", "gw01", "sensor-01", "Temperature"));

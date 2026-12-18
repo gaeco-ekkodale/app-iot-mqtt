@@ -18,7 +18,7 @@ using Gaeco.IotMqtt.Sparkplug.Protobuf;
 
 namespace Gaeco.IotMqtt.Api.Tests.Unit;
 
-/// <summary>The host application logic against in-memory repositories: UC-12 tests T2-T8 and A1-A3, E1, E5.</summary>
+/// <summary>The host application logic against in-memory repositories.</summary>
 public class DataPointServiceTests
 {
     private const string Ifc = GraphVocabulary.Ifc;
@@ -32,7 +32,7 @@ public class DataPointServiceTests
 
     public DataPointServiceTests()
     {
-        _h.Projection.Add(Building, Ifc + "IfcBuilding", Harness.UseCase, "ekkodale Headquarter");
+        _h.Projection.Add(Building, Ifc + "IfcBuilding", Harness.UseCase, "Medical Clinic");
         _h.Projection.Add(Space, Ifc + "IfcSpace", Harness.UseCase, "6");
         _h.Projection.Add(Sensor, Ifc + "IfcSensor", Harness.UseCase);
         _h.Projection.Add(Sensor2, Ifc + "IfcSensorCO2SENSOR", Harness.UseCase);
@@ -61,7 +61,7 @@ public class DataPointServiceTests
     private int LastValueEvents => _h.Producer.NodeUpserts.Count(n => n.Values!.ContainsKey(IotVocabulary.LastValue));
 
     [Fact]
-    public async Task T2_birth_creates_one_linked_node_per_metric()
+    public async Task Birth_creates_one_linked_node_per_metric()
     {
         await _h.Service().BirthAsync("hq", "gw01", "sensor-01", Birth(Sensor, ("Temperature", 21), ("Humidity", 45), ("CO2", 600)), default);
 
@@ -76,7 +76,7 @@ public class DataPointServiceTests
     }
 
     [Fact]
-    public async Task T8_repeated_birth_creates_no_duplicates_and_sends_nothing()
+    public async Task Repeated_birth_creates_no_duplicates_and_sends_nothing()
     {
         var service = _h.Service();
         await service.BirthAsync("hq", "gw01", "sensor-01", Birth(Sensor, ("Temperature", 21)), default);
@@ -90,7 +90,7 @@ public class DataPointServiceTests
     }
 
     [Fact]
-    public async Task T3_values_all_stored_last_value_throttled()
+    public async Task Values_all_stored_last_value_throttled()
     {
         var service = _h.Service(intervalSeconds: 60);
         await service.BirthAsync("hq", "gw01", "sensor-01", Birth(Sensor, ("Temperature", 21)), default);
@@ -150,7 +150,7 @@ public class DataPointServiceTests
     }
 
     [Fact]
-    public async Task T4_death_sets_offline_with_one_event_per_point_birth_sets_online()
+    public async Task Death_sets_offline_with_one_event_per_point_birth_sets_online()
     {
         var service = _h.Service();
         await service.BirthAsync("hq", "gw01", "sensor-01", Birth(Sensor, ("Temperature", 21), ("Humidity", 45)), default);
@@ -182,7 +182,7 @@ public class DataPointServiceTests
     }
 
     [Fact]
-    public async Task T5_unknown_target_no_edge_not_assigned_linked_when_it_appears()
+    public async Task Unknown_target_no_edge_not_assigned_linked_when_it_appears()
     {
         var unknown = Guid.Parse("00000000-0000-4000-8000-00000000dead");
         var service = _h.Service();
@@ -226,7 +226,7 @@ public class DataPointServiceTests
     }
 
     [Fact]
-    public async Task T6_no_event_changes_another_node()
+    public async Task No_event_changes_another_node()
     {
         var service = _h.Service(intervalSeconds: 1);
         await service.BirthAsync("hq", "gw01", "sensor-01", Birth(Sensor, ("Temperature", 21)), default);
@@ -261,7 +261,7 @@ public class DataPointServiceTests
     }
 
     [Fact]
-    public async Task A1_manual_assignment_survives_rebirth_and_checks_the_class()
+    public async Task Manual_assignment_survives_rebirth_and_checks_the_class()
     {
         var service = _h.Service();
         await service.BirthAsync("gw", "gw01", "dev", Birth(null, ("Temperature", 21)), default);
@@ -288,12 +288,12 @@ public class DataPointServiceTests
     }
 
     [Fact]
-    public async Task A1_assignment_needs_the_users_right_in_the_use_case_it_is_written_to()
+    public async Task Assignment_needs_the_users_right_in_the_use_case_it_is_written_to()
     {
         _h.Assigned.Set(Harness.UseCase, Harness.Portfolio);
         var service = _h.Service();
-        var dekaBuilding = Guid.Parse("7c9e6679-7425-40de-944b-e07fc1f90ae7");
-        _h.Projection.Add(dekaBuilding, "https://ibpdi.org/ontology/2.0/Building", Harness.Portfolio, "Deka 1");
+        var portfolioBuilding = Guid.Parse("7c9e6679-7425-40de-944b-e07fc1f90ae7");
+        _h.Projection.Add(portfolioBuilding, "https://ibpdi.org/ontology/2.0/Building", Harness.Portfolio, "Portfolio building 1");
         await service.BirthAsync("gw", "gw01", "dev", Birth(null, ("Temperature", 21)), default);
         var point = _h.Points.Items.Values.Single();
         var sent = _h.Producer.Sent.Count;
@@ -305,7 +305,7 @@ public class DataPointServiceTests
         }
 
         var refused = await Should.ThrowAsync<DataPointException>(() =>
-            service.AssignAsync(point.Id, dekaBuilding, null, "sub-user", "user", OnlyDefaultUseCase, default));
+            service.AssignAsync(point.Id, portfolioBuilding, null, "sub-user", "user", OnlyDefaultUseCase, default));
 
         refused.StatusCode.ShouldBe(403);
         asked.ShouldBe([Guid.Parse(Harness.Portfolio)]); // the only assigned use case that sees the target
@@ -318,7 +318,7 @@ public class DataPointServiceTests
     }
 
     [Fact]
-    public async Task E5_archived_target_leaves_the_point_not_assigned_and_withdraws_the_link()
+    public async Task Archived_target_leaves_the_point_not_assigned_and_withdraws_the_link()
     {
         var service = _h.Service();
         await service.BirthAsync("hq", "gw01", "sensor-01", Birth(Sensor, ("Temperature", 21)), default);
@@ -354,8 +354,8 @@ public class DataPointServiceTests
         _h.Assigned.Set(Harness.UseCase, Harness.Portfolio);
         _h.Projection.Add(Building, "https://ibpdi.org/ontology/2.0/Building", Harness.Portfolio);
         var service = _h.Service();
-        await service.BirthAsync("deka", "gw", "b1", Birth(Building, ("HeatMeter", 1000)), default);
-        await service.BirthAsync("deka", "gw", "b2", Birth(null, ("HeatMeter", 1000)), default);
+        await service.BirthAsync("portfolio", "gw", "b1", Birth(Building, ("HeatMeter", 1000)), default);
+        await service.BirthAsync("portfolio", "gw", "b2", Birth(null, ("HeatMeter", 1000)), default);
 
         var b1 = _h.Points.Items.Values.Single(p => p.DeviceId == "b1");
         var b2 = _h.Points.Items.Values.Single(p => p.DeviceId == "b2");
@@ -495,7 +495,7 @@ public class DataPointServiceTests
     }
 
     [Fact]
-    public async Task T7_viewer_at_space_shows_the_points_of_both_sensors()
+    public async Task Viewer_at_space_shows_the_points_of_both_sensors()
     {
         var service = _h.Service();
         await service.BirthAsync("hq", "gw01", "sensor-01", Birth(Sensor, ("Temperature", 21), ("Humidity", 45)), default);

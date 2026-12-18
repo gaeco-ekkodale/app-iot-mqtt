@@ -8,11 +8,11 @@
 // via any medium, is strictly prohibited except as expressly permitted
 // under that license.
 
-// Sparkplug B edge node simulator of the IoT-MQTT app (UC-12 2.7, PBI 10017/10023).
+// Sparkplug B edge node simulator of the IoT-MQTT app.
 //
 //   Gaeco.IotMqtt.Simulator [--check] [scenario.json ...]
 //
-// Scenarios: the arguments, else SIMULATOR_SCENARIOS (comma separated paths), else scenarios/ekkodale-hq.json.
+// Scenarios: the arguments, else SIMULATOR_SCENARIOS (comma separated paths), else scenarios/demo-clinic.json.
 // SIMULATOR_SCENARIOS set but empty switches the simulator off: it publishes nothing and idles until stopped
 // (a container that exited would be restarted over and over).
 // Each scenario is one edge node with its own connection. Broker: MQTT_HOST (localhost), MQTT_PORT (1883),
@@ -22,7 +22,7 @@ using Gaeco.IotMqtt.Simulator;
 var check = args.Contains("--check");
 var paths = args.Where(a => !a.StartsWith("--", StringComparison.Ordinal)).ToList();
 if (paths.Count == 0)
-    paths = [.. (Environment.GetEnvironmentVariable("SIMULATOR_SCENARIOS") ?? Path.Combine(AppContext.BaseDirectory, "scenarios", "ekkodale-hq.json"))
+    paths = [.. (Environment.GetEnvironmentVariable("SIMULATOR_SCENARIOS") ?? Path.Combine(AppContext.BaseDirectory, "scenarios", "demo-clinic.json"))
         .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)];
 
 var scenarios = new List<Scenario>();

@@ -8,22 +8,17 @@ EXPOSE 80
 FROM mcr.microsoft.com/dotnet/sdk:10.0 AS build
 WORKDIR /src
 
-COPY ["nuget.config", "./"]
 COPY ["Directory.Build.props", "./"]
 COPY ["Server/Api/Api.csproj", "Server/Api/"]
 COPY ["Server/Domain/Domain.csproj", "Server/Domain/"]
 COPY ["Server/Infrastructure/Infrastructure.csproj", "Server/Infrastructure/"]
 COPY ["Server/Sparkplug/Sparkplug.csproj", "Server/Sparkplug/"]
 
-# The gaeco packages (Gaeco.Graph.Contracts, Gaeco.Graph.Projection, Gaeco.UseCase.Projection) come from the gaeco
-# feed: mount a NuGet config with its credentials as build secret "nugetconfig"
-# (_docker/nuget.config.example); without it the repository's nuget.config applies.
+# The gaeco packages (Gaeco.Access.Projection, Gaeco.Graph.Contracts, Gaeco.Graph.Projection,
+# Gaeco.UseCase.Projection) come from the gaeco feed: the build needs a NuGet config with its
+# credentials as build secret "nugetconfig" (_docker/nuget.config.example).
 RUN --mount=type=secret,id=nugetconfig \
-    if [ -f /run/secrets/nugetconfig ] && [ -s /run/secrets/nugetconfig ]; then \
-      dotnet restore "Server/Api/Api.csproj" --configfile /run/secrets/nugetconfig; \
-    else \
-      dotnet restore "Server/Api/Api.csproj"; \
-    fi
+    dotnet restore "Server/Api/Api.csproj" --configfile /run/secrets/nugetconfig
 
 COPY Server/ Server/
 

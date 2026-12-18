@@ -14,7 +14,7 @@ import { federation } from '@module-federation/vite'
 import { ENV_KEYS } from './env.d'
 
 // One remote with one exposed module (menu entry "IoT-MQTT") plus the node viewer. No MUI X here, so the
-// use-sync-external-store aliases RoomBooking needs (local-e2e FINDINGS F12) are not required.
+// use-sync-external-store aliases RoomBooking needs are not required.
 export default defineConfig(({ command }) => {
   const define: Record<string, string> = {}
 

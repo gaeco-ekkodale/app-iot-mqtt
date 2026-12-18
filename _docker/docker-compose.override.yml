@@ -25,21 +25,18 @@ services:
   iot-mqtt-mosquitto:
     restart: "no"
     ports:
-      # Local only: lets a simulator, the e2e test or MQTT Explorer on the host reach the broker.
+      # Local only: lets a simulator or MQTT Explorer on the host reach the broker.
       - "127.0.0.1:1883:1883"
 
-  # No bind mount of ../Server/Simulator/scenarios here: this override is merged into the local App Registry
+  # No bind mount of ../Server/Simulator/scenarios here: this override is merged into the local app
   # package, which rejects host paths with '..'. The image ships Server/Simulator/scenarios/*.json in
-  # /app/scenarios; to try a scenario without a rebuild, mount it in a file of your own (local-e2e:
-  # apps/IoT-MQTT.local.yml).
+  # /app/scenarios; to try a scenario without a rebuild, mount it in a compose file of your own.
   iot-mqtt-simulator:
     build:
       # Repository root: the simulator builds Server/Sparkplug.
       context: ..
       dockerfile: Server/Simulator/Dockerfile
     restart: "no"
-    environment:
-      SIMULATOR_SCENARIOS: /app/scenarios/local-hq.json
 
   iot-mqtt-server:
     build:
@@ -52,7 +49,7 @@ services:
       - "127.0.0.1:5684:80"
     environment:
       ASPNETCORE_ENVIRONMENT: Development
-      # Metadata/JWKS from inside the network, issuer as the browser sees Keycloak (F1).
+      # Metadata/JWKS from inside the network, issuer as the browser sees Keycloak.
       Keycloak__ServerUrl: ${KEYCLOAK_URL}
       Keycloak__Authority: http://${KEYCLOAK_SERVER_HOSTNAME}/realms/${KEYCLOAK_REALM}
 

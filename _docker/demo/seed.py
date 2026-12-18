@@ -8,15 +8,15 @@
 # via any medium, is strictly prohibited except as expressly permitted
 # under that license.
 
-"""Demo data of IoT-MQTT: sensors in the ekkodale Headquarter, whose values the simulator sends.
+"""Demo data of IoT-MQTT: sensors in the Medical Clinic, whose values the simulator sends.
 
-Run by start.bat demo (and Gaeco start-all.bat) after the core demo seed of gaeco-ext.
+Run by start.bat demo after the core demo seed of the gaeco repository.
 
 1. Rights of the group Admin in the demo use case: Write on every property of IfcSensor, of the foreign object
    detection sensor and of mont:IotDataPoint (what the app writes, and what a user needs to assign data points).
-2. Ten IfcSensor nodes in the HQ's IFC model, as one snapshot batch into the app's inbox (source demo): each
+2. Ten IfcSensor nodes in the clinic's IFC model, as one snapshot batch into the app's inbox (source demo): each
    contained (containsElement) in its space, storey or the IFC building, one without a place. Their ids are
-   UUIDv5 of the codes below, the gaecoNodeId of the devices in Simulator/scenarios/local-hq.json, so the app
+   UUIDv5 of the codes below, the gaecoNodeId of the devices in Simulator/scenarios/demo-clinic.json, so the app
    links the simulator's data points to them. Sent only while a sensor is missing in the Instance Service, and
    again when the event router does not apply it (e.g. it got the batch before the rights).
 3. The data points of these devices in the demo use case: the app links them itself once the sensors reach its
@@ -34,7 +34,7 @@ import gaeco_demo as g  # noqa: E402
 
 APP = os.environ.get("IOTMQTT_URL", "http://iot-mqtt-server").rstrip("/")
 SOURCE = "demo"
-BUILDING_NAME = "ekkodale Headquarter"
+BUILDING_NAME = "Medical Clinic"
 
 IFC = "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/"
 PROP = "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/prop/"
@@ -49,18 +49,18 @@ SEND_ATTEMPTS = 3
 APPLY_SECONDS = 90
 
 # code (fixed: the node id derives from it), name, class, place (None, ("building",), ("storey", storey),
-# ("space", storey, space)), description
+# ("space", storey, space)), description. Storeys and spaces by their IFC Name in the clinic's models.
 SENSORS = [
-    ("R6-T", "Raum 6 Temperatur/Feuchte", SENSOR, ("space", "Ebene 0", "6"), "Raumklima: Temperatur und relative Feuchte"),
-    ("R6-CO2", "Raum 6 CO2", SENSOR, ("space", "Ebene 0", "6"), "Luftqualitaet: CO2"),
-    ("R6-MULTI", "Raum 6 Multisensor", SENSOR, ("space", "Ebene 0", "6"), "Temperatur, Feuchte, CO2"),
-    ("R6-FOD", "Raum 6 Praesenz", PRESENCE, ("space", "Ebene 0", "6"), "Praesenzmelder (foreign object detection)"),
-    ("R7-T", "Raum 5 Temperatur/Feuchte", SENSOR, ("space", "Ebene 0", "5"), "Raumklima: Temperatur und relative Feuchte"),
-    ("R7-CO2", "Raum 5 CO2", SENSOR, ("space", "Ebene 0", "5"), "Luftqualitaet: CO2"),
-    ("R8-MULTI", "Raum 8 Multisensor", SENSOR, ("space", "Ebene 1", "8"), "Temperatur, Feuchte, CO2"),
-    ("E0-FLUR", "Ebene 0 Flur", SENSOR, ("storey", "Ebene 0"), "Flursensor am Geschoss"),
-    ("HQ-AUSSEN", "Aussenfuehler", SENSOR, ("building",), "Aussentemperatur am Gebaeude"),
-    ("LAGER", "Lager ohne Ort", SENSOR, None, "Sensor ohne Verortung"),
+    ("WAIT-T", "Central waiting temperature/humidity", SENSOR, ("space", "First Floor", "1AC1"), "Room climate: temperature and relative humidity"),
+    ("WAIT-CO2", "Central waiting CO2", SENSOR, ("space", "First Floor", "1AC1"), "Air quality: CO2"),
+    ("WAIT-MULTI", "Central waiting multisensor", SENSOR, ("space", "First Floor", "1AC1"), "Temperature, humidity, CO2"),
+    ("WAIT-FOD", "Central waiting presence", PRESENCE, ("space", "First Floor", "1AC1"), "Presence detector (foreign object detection)"),
+    ("LAB-T", "Lab temperature/humidity", SENSOR, ("space", "First Floor", "1B04"), "Room climate: temperature and relative humidity"),
+    ("LAB-CO2", "Lab CO2", SENSOR, ("space", "First Floor", "1B04"), "Air quality: CO2"),
+    ("CONF-MULTI", "Group therapy multisensor", SENSOR, ("space", "Second Floor", "2B3"), "Temperature, humidity, CO2"),
+    ("FF-CORRIDOR", "First floor corridor", SENSOR, ("storey", "First Floor"), "Corridor sensor at the storey"),
+    ("OUTDOOR", "Outdoor sensor", SENSOR, ("building",), "Outdoor temperature at the building"),
+    ("STORE", "Store without place", SENSOR, None, "Sensor without a place"),
 ]
 
 
@@ -74,7 +74,7 @@ def global_id(code):
 
 
 # ---------------------------------------------------------------------------------------------
-# Places in the HQ's IFC model
+# Places in the clinic's IFC model
 # ---------------------------------------------------------------------------------------------
 def neighbourhood(admin, use_case, node_id):
     """({id: node}, [relation]) of the node and its direct neighbours in the Instance Service."""
@@ -94,7 +94,8 @@ def children(admin, use_case, parent, classification):
 
 
 def ifc_building(admin, use_case):
-    """The id of the IfcBuilding of the HQ (linked to the IBPDI building), or None without an IFC model."""
+    """The id of an IfcBuilding linked to the IBPDI building, or None without an IFC model. The clinic's two
+    models (architecture, HVAC) have the same storeys and spaces, so either serves as the place."""
     g.find_node(admin, use_case, BUILDING_NAME, "Building")
     for building in g.find_nodes(admin, use_case, BUILDING_NAME):
         if building["name"] != BUILDING_NAME or building["classificationId"] != IBPDI_BUILDING:

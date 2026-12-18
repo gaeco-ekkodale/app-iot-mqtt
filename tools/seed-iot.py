@@ -8,7 +8,7 @@
 # via any medium, is strictly prohibited except as expressly permitted
 # under that license.
 
-"""Gives a running local gaeco v3 stack the access rights the IoT-MQTT app needs, PBI 10018.
+"""Gives a running local gaeco v3 stack the access rights the IoT-MQTT app needs.
 
     python -I tools/seed-iot.py [rights] [verify]      (default: both)
 
@@ -52,7 +52,7 @@ KEYCLOAK = os.environ.get("GAECO_KEYCLOAK", "http://localhost:9345")
 PLUGINHOST = os.environ.get("GAECO_PLUGINHOST", "http://localhost:5240")
 ACCESS = os.environ.get("GAECO_ACCESS", "http://localhost:5131")
 ACCESS_CLIENT = "core-access"
-# The use cases that get the classes (UC-12: 3-IoT / Sensors for the HQ sensors, 1-Portfolio for the Deka
+# The use cases that get the classes (3-IoT / Sensors for sensors, 1-Portfolio for the portfolio
 # buildings; locally both are in Demo). Names that do not exist are skipped.
 USE_CASE_NAMES = [n.strip() for n in os.environ.get(
     "GAECO_USE_CASES", "3-IoT / Sensors,1-Portfolio,Demo").split(",") if n.strip()]

@@ -30,7 +30,7 @@ public enum SparkplugMessageType
 /// </summary>
 public sealed record SparkplugTopic(SparkplugMessageType Type, string GroupId, string EdgeNodeId, string? DeviceId)
 {
-    /// <summary>The only namespace this app speaks (UC-12 BR-07).</summary>
+    /// <summary>The only namespace this app speaks.</summary>
     public const string Namespace = "spBv1.0";
 
     /// <summary>Every Sparkplug B message of every group.</summary>

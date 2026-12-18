@@ -18,7 +18,7 @@ namespace Gaeco.IotMqtt.Api.Services;
 /// <summary>A node of the building graph, as the client shows it.</summary>
 public sealed record PlaceView(Guid Id, string? Name, string Classification, string? Kind);
 
-/// <summary>One data point with its current value, status and place (UC-12 5.1 step 7).</summary>
+/// <summary>One data point with its current value, status and place.</summary>
 /// <param name="UseCaseId">The use case the data point is written to; empty while none is chosen.</param>
 /// <param name="UseCaseAssigned">False while it is not written to the graph: no use case chosen, or one no longer assigned to the app.</param>
 /// <param name="TargetId">The app's own link; null where the view shows another source's link.</param>
@@ -51,7 +51,7 @@ public sealed record DataPointView(
     IReadOnlyList<PlaceView> Location,
     bool LinkedByOtherSource = false);
 
-/// <summary>The data points at a node and below it (viewer, UC-12 A2).</summary>
+/// <summary>The data points at a node and below it (viewer).</summary>
 public sealed record NodeDataPoints(PlaceView? Node, IReadOnlyList<PlaceView> Ancestors, IReadOnlyList<DataPointView> DataPoints);
 
 public sealed record HistoryValue(DateTimeOffset T, double? V, string? Text);
@@ -145,7 +145,7 @@ public class ViewService(
     }
 
     /// <summary>
-    /// Nodes a data point may be assigned to (UC-12 A1): sensors, spaces, storeys and buildings only; with
+    /// Nodes a data point may be assigned to: sensors, spaces, storeys and buildings only; with
     /// <paramref name="useCaseId"/> only those of that use case.
     /// </summary>
     public async Task<IReadOnlyList<PlaceView>> SearchTargetsAsync(string? query, int limit, Guid? useCaseId, CancellationToken cancellationToken)

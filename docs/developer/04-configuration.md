@@ -35,5 +35,4 @@ Fixed in code (derived from the client id): the inbox, the consumer groups `app-
 
 The simulator reads `MQTT_HOST` (default `localhost`; the image sets `iot-mqtt-mosquitto`), `MQTT_PORT`
 and `SIMULATOR_SCENARIOS`: comma-separated scenario files; the image defaults to
-`/app/scenarios/ekkodale-hq.json`, the local override to `local-hq.json`; set but empty switches the
-simulator off.
+`/app/scenarios/demo-clinic.json`; set but empty switches the simulator off.

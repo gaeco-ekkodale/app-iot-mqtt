@@ -50,12 +50,12 @@ public static class IotVocabulary
 
     public const string ProtocolSparkplugB = "sparkplug-b";
 
-    /// <summary>Namespace of the UUIDv5 node ids of IoT data points (UC-12 2.6) and WoT thing ids (UC-13 2.7).</summary>
+    /// <summary>Namespace of the UUIDv5 node ids of IoT data points and WoT thing ids.</summary>
     public static readonly Guid NodeIdNamespace = Guid.Parse("6c1d7a3e-9b2f-5e8d-a5c7-0f3e2d1b4a96");
 
     /// <summary>
-    /// The graph node id of a data point: UUIDv5 over <c>group_id/edge_node_id/device_id/metric</c> (UC-12
-    /// BR-01). The same metric of the same device always hits the same node, across rebirths and restarts.
+    /// The graph node id of a data point: UUIDv5 over <c>group_id/edge_node_id/device_id/metric</c>.
+    /// The same metric of the same device always hits the same node, across rebirths and restarts.
     /// </summary>
     public static Guid NodeId(string groupId, string edgeNodeId, string? deviceId, string metricName) =>
         Uuid.V5(NodeIdNamespace, $"{groupId}/{edgeNodeId}/{deviceId ?? string.Empty}/{metricName}");
@@ -67,7 +67,7 @@ public static class DataPointStatus
     public const string Online = "online";
     public const string Offline = "offline";
 
-    /// <summary>No (valid) target: the node exists without a <c>mont:isAbout</c> edge (UC-12 4.4, E1).</summary>
+    /// <summary>No (valid) target: the node exists without a <c>mont:isAbout</c> edge.</summary>
     public const string NotAssigned = "not assigned";
 
     public static readonly IReadOnlyList<string> All = [Online, Offline, NotAssigned];

@@ -47,7 +47,7 @@ const VIEWS: [View, string][] = [
 /**
  * Menu entry "IoT-MQTT" - exposed via module federation as ./IotApp, mounted by the host under /iotmqtt.
  * Messwerte (start): pick a building, storey, space or sensor and see its values. Datenpunkte: every data
- * point with value and status. Zuordnung: data points without target are linked to a place (UC-12 A1).
+ * point with value and status. Zuordnung: data points without target are linked to a place.
  * Geräte and Systemstatus for the technical view. The view is kept in the query; the selected data point is
  * the host's selection, so the viewers next to the app follow it. A sensor, space, storey or building the
  * host selects (e.g. from a link ?node=<id>) is shown under Messwerte.
@@ -307,7 +307,7 @@ function DataPointsView({
 type Outcome = { pointId: string; what: string; place: Place | null; state: 'pending' | 'applied' | 'saved' }
 
 /**
- * UC-12 A1 / PBI 10021: data points without target, assigned to a sensor, space, storey or building. The use case
+ * Data points without target, assigned to a sensor, space, storey or building. The use case
  * the data point is written to is chosen among those assigned to the app; with only one it is taken as it is.
  */
 function AssignView({ select, onOpenPlace }: { select?: Select; onOpenPlace: (place: Place) => void }) {

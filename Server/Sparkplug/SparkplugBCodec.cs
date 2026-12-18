@@ -18,14 +18,14 @@ using ProtoPropertyValue = Gaeco.IotMqtt.Sparkplug.Protobuf.Payload.Types.Proper
 
 namespace Gaeco.IotMqtt.Sparkplug;
 
-/// <summary>Turns the bytes of a message into a <see cref="SparkplugPayload"/> (UC-12 BR-08: exchangeable).</summary>
+/// <summary>Turns the bytes of a message into a <see cref="SparkplugPayload"/> (exchangeable).</summary>
 public interface ISparkplugDecoder
 {
     /// <exception cref="SparkplugDecodeException">The payload is not a valid message of this convention.</exception>
     SparkplugPayload Decode(ReadOnlySpan<byte> payload);
 }
 
-/// <summary>A payload that could not be decoded (UC-12 E4: discarded and logged).</summary>
+/// <summary>A payload that could not be decoded (discarded and logged).</summary>
 public sealed class SparkplugDecodeException(string message, Exception? inner = null) : Exception(message, inner);
 
 /// <summary>

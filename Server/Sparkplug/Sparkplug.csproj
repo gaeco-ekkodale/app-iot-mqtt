@@ -3,7 +3,7 @@
   <!--
     Sparkplug B 3.0 (spBv1.0) codec, shared by the host application (Server/Api) and the edge node
     simulator (Server/Simulator/). Own decoder on the Eclipse Tahu protobuf definition instead of SparkplugNet
-    (decision in README.md, PBI 10015).
+    (decision in README.md).
   -->
 
   <ItemGroup>

@@ -1,0 +1,121 @@
+{
+  "_comment": "The sensors of the demo seed (_docker/demo/seed.py) in the Medical Clinic; input of tools/generate-scenario.py demo.",
+  "sensors": [
+    {
+      "code": "WAIT-T",
+      "id": "a612d2b8-f85b-574b-abad-e24daf054917",
+      "name": "Central waiting temperature/humidity",
+      "classification": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSensor",
+      "globalId": "6CC34F447EF55E2985C5C5",
+      "description": "Room climate: temperature and relative humidity",
+      "place": {
+        "kind": "space",
+        "name": "1AC1"
+      }
+    },
+    {
+      "code": "WAIT-CO2",
+      "id": "db0bed77-146a-5514-b4b1-7aab8d1d51a2",
+      "name": "Central waiting CO2",
+      "classification": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSensor",
+      "globalId": "7A43BB3EFD6A5F9A8C77F5",
+      "description": "Air quality: CO2",
+      "place": {
+        "kind": "space",
+        "name": "1AC1"
+      }
+    },
+    {
+      "code": "WAIT-MULTI",
+      "id": "99d47529-ae43-5358-9055-0c241a1037b0",
+      "name": "Central waiting multisensor",
+      "classification": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSensor",
+      "globalId": "D943FA8B854A5C708532EF",
+      "description": "Temperature, humidity, CO2",
+      "place": {
+        "kind": "space",
+        "name": "1AC1"
+      }
+    },
+    {
+      "code": "WAIT-FOD",
+      "id": "ea993f46-23fd-5040-b8ec-df930709d252",
+      "name": "Central waiting presence",
+      "classification": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSensorFOREIGNOBJECTDETECTIONSENSOR",
+      "globalId": "47FF12F19E7E5B42B1BE90",
+      "description": "Presence detector (foreign object detection)",
+      "place": {
+        "kind": "space",
+        "name": "1AC1"
+      }
+    },
+    {
+      "code": "LAB-T",
+      "id": "918030f0-15f7-5726-a0a3-4154eb5358eb",
+      "name": "Lab temperature/humidity",
+      "classification": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSensor",
+      "globalId": "DBB7EBB8E4A9563A96262F",
+      "description": "Room climate: temperature and relative humidity",
+      "place": {
+        "kind": "space",
+        "name": "1B04"
+      }
+    },
+    {
+      "code": "LAB-CO2",
+      "id": "43463e4b-8f4f-5b30-9575-7893f626536a",
+      "name": "Lab CO2",
+      "classification": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSensor",
+      "globalId": "8A413C2D7D7B5721BD09D7",
+      "description": "Air quality: CO2",
+      "place": {
+        "kind": "space",
+        "name": "1B04"
+      }
+    },
+    {
+      "code": "CONF-MULTI",
+      "id": "9433c375-3f99-5f8b-be4e-3e5da30228b9",
+      "name": "Group therapy multisensor",
+      "classification": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSensor",
+      "globalId": "D7199B661FF75F17A097AA",
+      "description": "Temperature, humidity, CO2",
+      "place": {
+        "kind": "space",
+        "name": "2B3"
+      }
+    },
+    {
+      "code": "FF-CORRIDOR",
+      "id": "cf9c0412-1675-57c4-b745-9a858182b911",
+      "name": "First floor corridor",
+      "classification": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSensor",
+      "globalId": "620CE621527C51A2A0C51B",
+      "description": "Corridor sensor at the storey",
+      "place": {
+        "kind": "storey",
+        "name": "First Floor"
+      }
+    },
+    {
+      "code": "OUTDOOR",
+      "id": "ba968203-614b-58bb-8fdc-069c3d03adbc",
+      "name": "Outdoor sensor",
+      "classification": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSensor",
+      "globalId": "7298F0A5E07F5E9286A321",
+      "description": "Outdoor temperature at the building",
+      "place": {
+        "kind": "building",
+        "name": "Medical Clinic"
+      }
+    },
+    {
+      "code": "STORE",
+      "id": "6e61169f-aaad-5844-8d66-c2b1ce5c43da",
+      "name": "Store without place",
+      "classification": "https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/IfcSensor",
+      "globalId": "A3F53FFB42475F4BA81790",
+      "description": "Sensor without a place"
+    }
+  ]
+}

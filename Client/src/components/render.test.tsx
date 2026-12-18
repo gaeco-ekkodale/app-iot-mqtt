@@ -26,7 +26,7 @@ vi.mock('../features/progress/IotProgressSnackbar', () => ({ IotProgressSnackbar
 
 const IFC = 'https://identifier.buildingsmart.org/uri/buildingsmart/ifc/4.3/class/'
 const place = (id: string, kind: string, ifc: string, name: string): Place => ({ id, name, classification: IFC + ifc, kind })
-const building = place('hq', 'Building', 'IfcBuilding', 'ekkodale Headquarter')
+const building = place('hq', 'Building', 'IfcBuilding', 'Medical Clinic')
 const storey = place('e0', 'Storey', 'IfcBuildingStorey', 'Ebene 0')
 const room = place('r6', 'Space', 'IfcSpace', '6')
 const climate = place('s1', 'Sensor', 'IfcSensor', 'Raum 6 Temperatur/Feuchte')
@@ -35,7 +35,7 @@ const co2 = place('s2', 'Sensor', 'IfcSensor', 'Raum 6 CO2')
 const point = (id: string, deviceId: string, metricName: string, value: string, unit: string | null, target: Place, over: Partial<DataPoint> = {}): DataPoint => ({
   id,
   name: `${deviceId} / ${metricName}`,
-  groupId: 'hq-local',
+  groupId: 'demo-clinic',
   edgeNodeId: 'gw01',
   deviceId,
   metricName,
@@ -82,7 +82,7 @@ describe('NodeValues', () => {
   it('shows the place, the measured quantities in German, their rating and status', () => {
     const html = render(<NodeValues nodeId="r6" />, [[['node', 'r6'], roomValues]])
     expect(html).toContain('Raum 6')
-    expect(html).toContain('Gebäude ekkodale Headquarter')
+    expect(html).toContain('Gebäude Medical Clinic')
     expect(html).toContain('Aktuelle Messwerte der Sensoren in diesem Raum')
     expect(html).toContain('3 Messwerte von 2 Geräten')
     expect(html).toContain('Sensor Raum 6 Temperatur/Feuchte')

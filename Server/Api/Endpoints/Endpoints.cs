@@ -97,7 +97,7 @@ public sealed class HistoryRequest
     public int Limit { get; set; } = 5000;
 }
 
-/// <summary>GET /api/datapoints/{id}/history - stored values (UC-12 BR-03), default the last 24 h.</summary>
+/// <summary>GET /api/datapoints/{id}/history - stored values, default the last 24 h.</summary>
 public sealed class GetHistoryEndpoint(ViewService views) : Endpoint<HistoryRequest, History>
 {
     public override void Configure()
@@ -129,7 +129,7 @@ public sealed class AssignRequest
     public Guid? UseCaseId { get; set; }
 }
 
-/// <summary>PUT /api/datapoints/{id}/target - assigns a data point (UC-12 A1, PBI 10021).</summary>
+/// <summary>PUT /api/datapoints/{id}/target - assigns a data point.</summary>
 /// <param name="BatchId">The change batch that carries the assignment to the graph (GET /api/batches/{batchId}); null when the graph had it already.</param>
 public sealed record AssignResponse(DataPointView DataPoint, string? BatchId, string UseCaseId);
 
@@ -208,7 +208,7 @@ public sealed class NodeRequest
     public bool Descendants { get; set; } = true;
 }
 
-/// <summary>GET /api/nodes/{id}/datapoints - what the node viewer shows (UC-12 5.1 step 7, A2; PBI 10022).</summary>
+/// <summary>GET /api/nodes/{id}/datapoints - what the node viewer shows.</summary>
 public sealed class NodeDataPointsEndpoint(ViewService views) : Endpoint<NodeRequest, NodeDataPoints>
 {
     public override void Configure()

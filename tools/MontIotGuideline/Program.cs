@@ -30,7 +30,7 @@ var guideline = new Guideline.Model.Model.Guideline
     Identifier = "a7a324da-52b0-4ee8-b338-68948fb7ab8d",
     ID = "a510c158-c514-4689-b2a1-d432160b0fbc",
     Name = "mont - IoT extension",
-    Description = "IoT data points received via MQTT Sparkplug B (IoT-MQTT app, UC-12): link, description and last value.",
+    Description = "IoT data points received via MQTT Sparkplug B (IoT-MQTT app): link, description and last value.",
     Version = "1.0",
 };
 guideline.ComplexData.Identifier = StableGuid("complexdata");

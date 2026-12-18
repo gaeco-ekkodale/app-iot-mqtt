@@ -30,7 +30,7 @@ import {
 import type { DataPoint, Place } from '../types'
 
 const place = (id: string, kind: string | null, name: string | null = id): Place => ({ id, name, classification: `x/${kind ?? 'IfcSite'}`, kind })
-const building = place('hq', 'Building', 'ekkodale Headquarter')
+const building = place('hq', 'Building', 'Medical Clinic')
 const storey = place('e0', 'Storey', 'Ebene 0')
 const room = place('r6', 'Space', '6')
 const sensor = place('s1', 'Sensor', 'Raum 6 CO2')
@@ -40,7 +40,7 @@ const point = (over: Partial<DataPoint> = {}): DataPoint =>
   ({
     id: 'p',
     name: 'sensor-r6-co2 / CO2',
-    groupId: 'hq-local',
+    groupId: 'demo-clinic',
     edgeNodeId: 'gw01',
     deviceId: 'sensor-r6-co2',
     metricName: 'CO2',
@@ -70,7 +70,7 @@ describe('metricLabel', () => {
 
 describe('locations', () => {
   it('reads paths from outside in and leaves out project and site', () => {
-    expect(placePath([room, storey, building, site])).toBe('Gebäude ekkodale Headquarter › Geschoss Ebene 0 › Raum 6')
+    expect(placePath([room, storey, building, site])).toBe('Gebäude Medical Clinic › Geschoss Ebene 0 › Raum 6')
     expect(placePath([sensor, room])).toBe('Raum 6 › Sensor Raum 6 CO2')
     expect(placePath([])).toBe('')
   })
@@ -104,7 +104,7 @@ describe('place search', () => {
   it('reads a German kind word in front', () => {
     expect(placeQuery('Raum 7')).toEqual({ search: '7', text: '7', kinds: ['Space'] })
     expect(placeQuery('räume')).toEqual({ search: 'IfcSpace', text: '', kinds: ['Space'] })
-    expect(placeQuery(' Gebäude Headquarter ')).toEqual({ search: 'Headquarter', text: 'Headquarter', kinds: ['Building', 'PortfolioBuilding'] })
+    expect(placeQuery(' Gebäude Clinic ')).toEqual({ search: 'Clinic', text: 'Clinic', kinds: ['Building', 'PortfolioBuilding'] })
     expect(placeQuery('Ebene 0')).toEqual({ search: 'Ebene 0', text: 'Ebene 0', kinds: null })
     expect(placeQuery('Raumluft')).toEqual({ search: 'Raumluft', text: 'Raumluft', kinds: null })
   })

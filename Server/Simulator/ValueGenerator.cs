@@ -11,7 +11,7 @@
 namespace Gaeco.IotMqtt.Simulator;
 
 /// <summary>
-/// Produces plausible values for one metric: a daily curve plus noise (UC-12 2.7). Every device/metric gets its
+/// Produces plausible values for one metric: a daily curve plus noise. Every device/metric gets its
 /// own phase and random stream, seeded from its name, so runs are comparable and devices differ.
 /// </summary>
 public sealed class ValueGenerator

@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
 
-  <!-- Sparkplug B edge node simulator (UC-12 2.7, PBI 10017). Shares the codec with the host application. -->
+  <!-- Sparkplug B edge node simulator. Shares the codec with the host application. -->
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <InvariantGlobalization>false</InvariantGlobalization>

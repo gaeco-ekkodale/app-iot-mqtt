@@ -8,7 +8,7 @@ Starting the app next to the local platform with `start.bat`: [README](../../REA
 docker run -d --name iotmqtt-dev-appdb -e POSTGRES_USER=iotmqtt -e POSTGRES_PASSWORD=iotmqtt -e POSTGRES_DB=iotmqtt -p 5494:5432 postgres:18
 docker run -d --name iotmqtt-dev-mqtt -p 1883:1883 eclipse-mosquitto:2.0.23 mosquitto -c /mosquitto-no-auth.conf
 cd Server/Api && dotnet run --launch-profile http                  # http://localhost:5684, Swagger /swagger
-cd Server/Simulator && dotnet run -- scenarios/local-hq.json       # publishes to localhost:1883
+cd Server/Simulator && dotnet run -- scenarios/demo-clinic.json    # publishes to localhost:1883
 dotnet test Gaeco.IotMqtt.sln                                      # from the repository root
 ```
 
@@ -18,8 +18,9 @@ dotnet test Gaeco.IotMqtt.sln                                      # from the re
 the app. Migrations run at startup; a new one:
 `cd Server && dotnet tool restore && dotnet ef migrations add <Name> -p Infrastructure -s Api -o Migrations`.
 
-The `Gaeco.*` packages come from the gaeco feed (`nuget.config`); the Docker build gets it as the
-secret `_docker/nuget.config`.
+The `Gaeco.*` packages come from the gaeco feed (GitHub Packages, token with `read:packages`) in
+`_docker/nuget.config`: the Docker build gets it as the secret `nugetconfig`, a local restore with
+`dotnet restore --configfile _docker/nuget.config`.
 
 ## Client alone
 
@@ -42,8 +43,7 @@ office hours.
 
 | File | Content |
 |---|---|
-| `ekkodale-hq.json` | the default of the image: 16 devices of an office building, climate (temperature °C, humidity %, CO₂ ppm) and presence; one device drops out every 15 min for 90 s (DDEATH/DBIRTH) |
-| `local-hq.json` | the local default: the sensors of the demo seed (`testdata/local-sensors.json`), plus one device without `gaecoNodeId` (assigned in the app) and one with an unknown `gaecoNodeId` |
+| `demo-clinic.json` | the default of the image: the ten sensors of the demo seed in the Medical Clinic (`testdata/demo-sensors.json`, `tools/generate-scenario.py demo`), climate (temperature °C, humidity %, CO₂ ppm) and presence, plus one device without `gaecoNodeId` (assigned in the app) and one with an unknown `gaecoNodeId`; one device drops out every 10 min for 60 s (DDEATH/DBIRTH). Without the demo data the data points arrive unassigned |
 
 ## Tests and tools
 
@@ -51,9 +51,8 @@ office hours.
 |---|---|
 | `Server/Api.Tests` | xUnit: codec (round trip of every scalar type, signed values, properties, host STATE), topics, session (sequence, alias, bdSeq), planner and rights, throttle, the services against in-memory repositories, the simulator scenarios |
 | `Client` | `npm test -- --run`: formatting, search, error texts, rendering of the views |
-| `_docker/demo/seed.py` | the demo seed of `start.bat demo`: rights of the group Admin in the demo use case, ten `IfcSensor` nodes in the demo building (ids as in `local-hq.json`), their data points in the demo use case |
+| `_docker/demo/seed.py` | the demo seed of `start.bat demo`: rights of the group Admin in the demo use case, ten `IfcSensor` nodes in the Medical Clinic (ids as in `demo-clinic.json`), their data points in the demo use case |
 | `tools/seed-iot.py` | `python -I tools/seed-iot.py [rights] [verify]`: Write on `mont:IotDataPoint` and Read on the target classes for the group Admin in the use cases of `GAECO_USE_CASES` |
-| `tools/e2e_local.py` | end-to-end run with its own edge node against the local platform; it still reads the topic `ekkodale.gaeco.graph.public.changes`, which no longer exists, so its graph checks fail |
 | `tools/MontIot/`, `tools/MontIotGuideline/` | generators of the ontology and the guideline: [../../ontology/README.md](../../ontology/README.md) |
 
 ## Troubleshooting

@@ -185,7 +185,7 @@ export function localName(iri: string | null | undefined): string {
 }
 
 /**
- * Places as a path from outside in: "Gebäude ekkodale Headquarter › Geschoss Ebene 0 › Raum 6". Takes the
+ * Places as a path from outside in: "Gebäude Medical Clinic › Geschoss Ebene 0 › Raum 6". Takes the
  * places nearest first, as the service sends ancestors; project and site (no kind) are left out.
  */
 export function placePath(nearestFirst: Place[]): string {

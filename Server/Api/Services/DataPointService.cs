@@ -44,11 +44,11 @@ public sealed record SyncResult(int Sent, bool Failed, DateTimeOffset? NextDue);
 public sealed record AssignResult(DataPoint DataPoint, string? BatchId, string UseCaseId);
 
 /// <summary>
-/// The host application logic of UC-12 5.1: a birth creates or updates one data point per metric and links
-/// it to its target (steps 2-3), every value goes to the history (5), the last value reaches the graph
-/// throttled (6), a death sets the status offline (A3). Only data point nodes and their own isAbout edges are
-/// written (BR-02), as change batches into the app's inbox; every check happens here, the event router checks
-/// only the rights of the use case (BR-05). A data point is written only in a use case assigned to the app
+/// The host application logic: a birth creates or updates one data point per metric and links
+/// it to its target, every value goes to the history, the last value reaches the graph
+/// throttled, a death sets the status offline. Only data point nodes and their own isAbout edges are
+/// written, as change batches into the app's inbox; every check happens here, the event router checks
+/// only the rights of the use case. A data point is written only in a use case assigned to the app
 /// (<see cref="IAssignedUseCases"/>): its own, set automatically when only one fits, else chosen by the user; and
 /// only with the properties that use case may write (<see cref="IDataPointRights"/>), the others wait until it may.
 /// </summary>
@@ -66,7 +66,7 @@ public class DataPointService(
     TimeProvider clock,
     ILogger<DataPointService> logger)
 {
-    /// <summary>Metric property with the graph node a data point is about (mock / pre-configured gateways, UC-12 2.6).</summary>
+    /// <summary>Metric property with the graph node a data point is about (mock / pre-configured gateways).</summary>
     public const string TargetProperty = "gaecoNodeId";
 
     /// <summary>
@@ -232,9 +232,9 @@ public class DataPointService(
     // ------------------------------------------------------------------ graph sync
 
     /// <summary>
-    /// Writes the last values that are due (BR-04), one batch per use case. With <paramref name="reconcile"/> (the
+    /// Writes the last values that are due, one batch per use case. With <paramref name="reconcile"/> (the
     /// graph projection is complete) it first links the data points whose target appeared, unlinks those whose
-    /// target was archived (E5) and confirms the nodes the graph shows. With <paramref name="full"/> every data
+    /// target was archived and confirms the nodes the graph shows. With <paramref name="full"/> every data
     /// point is planned, so a write that failed earlier is repeated; nothing is sent for what the graph has.
     /// </summary>
     public async Task<SyncResult> SyncAsync(bool reconcile, bool full, CancellationToken cancellationToken)
@@ -328,7 +328,7 @@ public class DataPointService(
         return changed;
     }
 
-    // ------------------------------------------------------------------ assignment (UC-12 A1, E1, E5)
+    // ------------------------------------------------------------------ assignment
 
     /// <summary>Links the data point to a sensor, space, storey or building (null: removes the link).</summary>
     /// <param name="useCaseId">
@@ -403,7 +403,7 @@ public class DataPointService(
 
     /// <summary>
     /// The target of a birth: the node named by gaecoNodeId when it exists and may be a target; a manual
-    /// assignment wins. An unknown or wrong node leaves the point not assigned (E1); it is linked later when
+    /// assignment wins. An unknown or wrong node leaves the point not assigned; it is linked later when
     /// the node appears (<see cref="SyncAsync"/> after the projection caught up).
     /// </summary>
     private void ResolveTarget(DataPoint point, Guid? requested, IReadOnlyDictionary<Guid, ProjectedNode> targets)

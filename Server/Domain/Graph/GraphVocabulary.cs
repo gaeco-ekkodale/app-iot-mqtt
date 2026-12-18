@@ -86,7 +86,7 @@ public sealed class GraphVocabulary
         return true;
     }
 
-    /// <summary>Whether a data point may be linked to a node of this class (UC-12 BR-05).</summary>
+    /// <summary>Whether a data point may be linked to a node of this class.</summary>
     public bool IsTarget(string? classification) => KindOf(classification) is not null;
 }
 

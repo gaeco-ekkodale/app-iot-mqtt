@@ -13,7 +13,7 @@ using Gaeco.IotMqtt.Sparkplug.Protobuf;
 
 namespace Gaeco.IotMqtt.Api.Tests.Unit;
 
-/// <summary>The Sparkplug B codec, topics and the edge node session (PBI 10015 spike, UC-12 A5).</summary>
+/// <summary>The Sparkplug B codec, topics and the edge node session.</summary>
 public class SparkplugTests
 {
     private static readonly DateTimeOffset T = new(2026, 11, 9, 12, 0, 0, TimeSpan.Zero);

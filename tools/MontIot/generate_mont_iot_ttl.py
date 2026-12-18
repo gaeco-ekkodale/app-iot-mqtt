@@ -19,7 +19,7 @@ rdfs:subClassOf edges, so the range of mont:isAbout lists every target class exp
 tree (Parent) of the IFC 4.3 guideline the platform loads:
   - ifc:IfcSensor and its predefined types (IfcSensorCO2SENSOR, ...)
   - ifc:IfcSpace, ifc:IfcBuildingStorey, ifc:IfcBuilding and their subclasses
-  - ibpdi:Building (portfolio buildings, UC-12 scenario B)
+  - ibpdi:Building (portfolio buildings)
 Datatype properties come from ontology/mont-iot.properties.json (single source with the guideline) and are
 declared without rdfs:range (an IRI range would be stored as a bogus graph relation).
 """

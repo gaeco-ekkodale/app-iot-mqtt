@@ -9,9 +9,9 @@
 # under that license.
 
 # IoT-MQTT - sensor data via MQTT Sparkplug B, linked to sensors, spaces, storeys and buildings of the gaeco
-# graph (UC-12). Service names are part of the contract (docs/developer/01-architecture.md): the AppOrchestrator
+# graph. Service names are part of the contract (docs/developer/01-architecture.md): the AppOrchestrator
 # registers the client by its labels. Broker and simulator are part of the package so the app runs without
-# hardware (PBI 10017); for real gateways point IOTMQTT_MQTT_HOST at their broker (the simulator only ever
+# hardware; for real gateways point IOTMQTT_MQTT_HOST at their broker (the simulator only ever
 # talks to the package broker).
 services:
   # --------------------------------------------------------------------------
@@ -42,7 +42,7 @@ services:
 
   # --------------------------------------------------------------------------
   # MQTT broker of the mock setup (Eclipse Mosquitto). Anonymous access on the internal network only:
-  # never publish its port outside a developer machine (UC-12 NFR security). The config is written at
+  # never publish its port outside a developer machine. The config is written at
   # start because a package carries no extra files. max_packet_size: 256 KiB payload (Mqtt__MaxPayloadBytes of
   # the server) plus room for the topic; a client sending more is disconnected.
   # --------------------------------------------------------------------------
@@ -64,7 +64,7 @@ services:
 
   # --------------------------------------------------------------------------
   # Sparkplug B edge node simulator, a demo component: mock values of the configured scenarios
-  # (SIMULATOR_SCENARIOS of the image: /app/scenarios/ekkodale-hq.json; empty = off). It publishes only to
+  # (SIMULATOR_SCENARIOS of the image: /app/scenarios/demo-clinic.json; empty = off). It publishes only to
   # the package broker, never to IOTMQTT_MQTT_HOST: with real gateways on a site broker its mock values
   # cannot reach the server.
   # --------------------------------------------------------------------------
@@ -97,8 +97,7 @@ services:
       Database__Name: iotmqtt
       Database__User: iotmqtt
       Database__Password: ${IOTMQTT_POSTGRES_PASSWORD}
-      # Keycloak - issuer (token "iss", public address) and metadata/JWKS address stay separate
-      # (local-e2e FINDINGS F1).
+      # Keycloak - issuer (token "iss", public address) and metadata/JWKS address stay separate.
       Keycloak__ServerUrl: https://${KEYCLOAK_SERVER_HOSTNAME}
       Keycloak__Realm: ${KEYCLOAK_REALM}
       Keycloak__Authority: https://${KEYCLOAK_SERVER_HOSTNAME}/realms/${KEYCLOAK_REALM}

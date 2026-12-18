@@ -15,7 +15,7 @@ using Gaeco.IotMqtt.Domain.Iot;
 
 namespace Gaeco.IotMqtt.Api.Tests.Unit;
 
-/// <summary>Who may assign a data point (UC-12 A1): Write on every property of mont:IotDataPoint in the use case.</summary>
+/// <summary>Who may assign a data point: Write on every property of mont:IotDataPoint in the use case.</summary>
 public class AssignPermissionTests
 {
     [Fact]

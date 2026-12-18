@@ -44,7 +44,7 @@ public class ProjectedEdge
 }
 
 /// <summary>
-/// One Sparkplug metric = one <c>mont:IotDataPoint</c> node (UC-12 BR-01). The app's own record of it:
+/// One Sparkplug metric = one <c>mont:IotDataPoint</c> node. The app's own record of it:
 /// what the edge node said in its birth, where it is linked to, the last value, and what the graph has
 /// (<see cref="SentProperties"/>, <see cref="LinkedTargetId"/>) so that nothing is sent twice.
 /// </summary>
@@ -85,7 +85,7 @@ public class DataPoint
 
     public string? TargetClassification { get; set; }
 
-    /// <summary>True when a user picked the target in the app: a later birth does not override it (UC-12 A1).</summary>
+    /// <summary>True when a user picked the target in the app: a later birth does not override it.</summary>
     public bool ManuallyAssigned { get; set; }
 
     public string? AssignedBy { get; set; }
@@ -110,7 +110,7 @@ public class DataPoint
     /// <summary>The target of the <c>mont:isAbout</c> edge last sent; null when no edge was sent.</summary>
     public Guid? LinkedTargetId { get; set; }
 
-    /// <summary>When <c>lastValue</c> was last written to the graph (throttle, UC-12 BR-04).</summary>
+    /// <summary>When <c>lastValue</c> was last written to the graph (throttle).</summary>
     public DateTimeOffset? LastValueSentAt { get; set; }
 
     /// <summary>When the node first appeared in the graph projection (the event router accepted it).</summary>
@@ -126,11 +126,11 @@ public class DataPoint
     /// <summary>The display name: device / metric (node metrics: edge node / metric).</summary>
     public string DisplayName => $"{(DeviceId.Length > 0 ? DeviceId : EdgeNodeId)} / {MetricName}";
 
-    /// <summary>The Sparkplug device path, which is also the WoT thing (UC-13 2.7).</summary>
+    /// <summary>The Sparkplug device path, which is also the WoT thing.</summary>
     public string DevicePath => $"{GroupId}/{EdgeNodeId}/{DeviceId}";
 }
 
-/// <summary>One received value (UC-12 BR-03: history only in the app database).</summary>
+/// <summary>One received value (history only in the app database).</summary>
 public class Measurement
 {
     public long Id { get; set; }

@@ -16,8 +16,8 @@ import type { Place } from '../types'
 import { kindLabel, placeLabel, placeQuery, rankPlaces } from '../utils/format'
 
 /**
- * Search for a place of the building graph. The service offers only sensors, spaces, storeys and buildings
- * (UC-12 PBI 10021), so nothing else can be picked; with useCaseId only those of that use case. Picking only
+ * Search for a place of the building graph. The service offers only sensors, spaces, storeys and buildings,
+ * so nothing else can be picked; with useCaseId only those of that use case. Picking only
  * reports the place; what follows (show its values, assign a data point) is up to the caller.
  */
 export function TargetPicker({

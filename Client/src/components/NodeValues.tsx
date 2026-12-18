@@ -66,7 +66,7 @@ function PlaceTrail({ nearestFirst, onOpen }: { nearestFirst: Place[]; onOpen?: 
 }
 
 /**
- * The values at a node and below it (UC-12 5.1 step 7, A2): the place with its path, then a card per measured
+ * The values at a node and below it: the place with its path, then a card per measured
  * quantity, grouped by sensor; a click on a card shows its history right below the group. Used by the viewer
  * "Messwerte" and by the app. With onOpenPlace the places in the paths can be opened (the app's drill-down).
  */

@@ -12,18 +12,18 @@ using Gaeco.IotMqtt.Simulator;
 
 namespace Gaeco.IotMqtt.Api.Tests.Unit;
 
-/// <summary>Scenario files and value generation of the simulator (PBI 10017, 10023).</summary>
+/// <summary>Scenario files and value generation of the simulator.</summary>
 public class SimulatorTests
 {
     private static string Scenario(string name) => Path.Combine(AppContext.BaseDirectory, "Scenarios", name);
 
     [Fact]
-    public void Scenario_A_has_the_16_hq_sensors()
+    public void Demo_scenario_has_the_sensors_of_the_demo_seed()
     {
-        var scenario = Gaeco.IotMqtt.Simulator.Scenario.Load(Scenario("ekkodale-hq.json"));
-        scenario.Devices.Count.ShouldBe(16);
-        scenario.Devices.Count(d => Guid.TryParse(d.GaecoNodeId, out var _)).ShouldBe(16);
-        scenario.Devices.Count(d => d.Metrics.Any(m => m.Kind == ValueKind.Presence)).ShouldBe(1);
+        var scenario = Gaeco.IotMqtt.Simulator.Scenario.Load(Scenario("demo-clinic.json"));
+        scenario.Devices.Count.ShouldBe(12);
+        scenario.Devices.Count(d => Guid.TryParse(d.GaecoNodeId, out var _)).ShouldBe(11);
+        scenario.Devices.Count(d => d.Metrics.Any(m => m.Kind == ValueKind.Presence)).ShouldBe(2);
         scenario.Devices.Where(d => d.Template == "climate").ShouldAllBe(d => d.Metrics.Select(m => m.Name).SequenceEqual(new[] { "Temperature", "Humidity", "CO2" }));
         scenario.Devices.Count(d => d.Outage is not null).ShouldBe(1);
     }

@@ -73,7 +73,7 @@ public class MqttOptions
 
     public bool UseTls { get; set; }
 
-    /// <summary>Empty: anonymous (mock broker only, UC-12 NFR security).</summary>
+    /// <summary>Empty: anonymous (mock broker only).</summary>
     public string? Username { get; set; }
 
     public string? Password { get; set; }
@@ -85,22 +85,22 @@ public class MqttOptions
     /// <summary>The MQTT client id; empty = host id.</summary>
     public string? ClientId { get; set; }
 
-    /// <summary>The subscription, by default every group (UC-12 BR-07: only spBv1.0).</summary>
+    /// <summary>The subscription, by default every group (only spBv1.0).</summary>
     [Required]
     public string Subscription { get; set; } = "spBv1.0/#";
 
-    /// <summary>Request a rebirth (NCMD Node Control/Rebirth) on a sequence gap or an unknown alias (UC-12 A5).</summary>
+    /// <summary>Request a rebirth (NCMD Node Control/Rebirth) on a sequence gap or an unknown alias.</summary>
     public bool RequestRebirth { get; set; } = true;
 
     /// <summary>
-    /// Messages with a larger payload are dropped unread and counted as decode errors (UC-12 E4), so a faulty or
+    /// Messages with a larger payload are dropped unread and counted as decode errors, so a faulty or
     /// hostile edge node cannot fill the queue of the host with large messages.
     /// </summary>
     [Range(1024, 16 * 1024 * 1024)]
     public int MaxPayloadBytes { get; set; } = 256 * 1024;
 }
 
-/// <summary>When the last value goes to the graph (UC-12 BR-04).</summary>
+/// <summary>When the last value goes to the graph.</summary>
 public class LastValueThrottleOptions
 {
     public const string SectionName = "Throttle";
@@ -121,7 +121,7 @@ public class LastValueThrottleOptions
     public int FlushPeriodSeconds { get; set; } = 5;
 }
 
-/// <summary>How long the value history is kept (UC-12 BR-03; the period is open in UC-12 9.4).</summary>
+/// <summary>How long the value history is kept.</summary>
 public class HistoryOptions
 {
     public const string SectionName = "History";
@@ -131,7 +131,7 @@ public class HistoryOptions
     public int RetentionDays { get; set; }
 }
 
-/// <summary>Keycloak. Issuer and metadata URL are kept apart (local-e2e FINDINGS F1).</summary>
+/// <summary>Keycloak. Issuer and metadata URL are kept apart.</summary>
 public class KeycloakOptions
 {
     public const string SectionName = "Keycloak";

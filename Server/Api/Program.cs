@@ -75,7 +75,7 @@ builder.Services.AddSingleton<IGraphWriter, GraphWriter>();
 builder.Services.AddSingleton<GraphSync>();
 builder.Services.AddSingleton<DataPointLock>();
 builder.Services.AddSingleton<HostStatus>();
-// The payload convention of the host application (UC-12 BR-08): Sparkplug B.
+// The payload convention of the host application: Sparkplug B.
 builder.Services.AddSingleton<ISparkplugDecoder, SparkplugBCodec>();
 builder.Services.AddScoped<DataPointService>();
 builder.Services.AddScoped<ViewService>();

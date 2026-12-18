@@ -42,11 +42,11 @@ public sealed class HostStatus
 }
 
 /// <summary>
-/// The Sparkplug B host application (UC-12 5.1, PBI 10019/10020): subscribes to <c>spBv1.0/#</c>, keeps its
+/// The Sparkplug B host application: subscribes to <c>spBv1.0/#</c>, keeps its
 /// STATE retained (online, with an offline will), decodes BIRTH/DATA/DEATH and hands them to
-/// <see cref="DataPointService"/> one at a time. Reconnects with backoff (E3), asks for a rebirth on a
-/// sequence gap or an unknown alias (A5), drops payloads that do not decode (E4). The receiving path is the
-/// same for the simulator and a real edge node (BR-06).
+/// <see cref="DataPointService"/> one at a time. Reconnects with backoff, asks for a rebirth on a
+/// sequence gap or an unknown alias, drops payloads that do not decode. The receiving path is the
+/// same for the simulator and a real edge node.
 /// </summary>
 public sealed class SparkplugHostService(
     IServiceProvider services,
@@ -268,7 +268,7 @@ public sealed class SparkplugHostService(
         }
     }
 
-    /// <summary>NCMD <c>Node Control/Rebirth = true</c>, at most every 30 s per edge node (UC-12 A5).</summary>
+    /// <summary>NCMD <c>Node Control/Rebirth = true</c>, at most every 30 s per edge node.</summary>
     private async Task RequestRebirthAsync(EdgeNodeSession session, string reason, CancellationToken cancellationToken)
     {
         var key = $"{session.GroupId}/{session.EdgeNodeId}";

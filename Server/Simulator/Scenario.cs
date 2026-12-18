@@ -15,14 +15,14 @@ namespace Gaeco.IotMqtt.Simulator;
 
 /// <summary>
 /// One simulated edge node (gateway) with its devices, read from a scenario file (scenarios/*.json). A new
-/// scenario is a new file, no code change (UC-12 NFR maintainability).
+/// scenario is a new file, no code change.
 /// </summary>
 public sealed class Scenario
 {
     /// <summary>Shown in the log.</summary>
     public string Name { get; set; } = "scenario";
 
-    /// <summary>Sparkplug group_id (UC-12 2.6: property/building, e.g. <c>hq</c>).</summary>
+    /// <summary>Sparkplug group_id (property/building, e.g. <c>hq</c>).</summary>
     public string GroupId { get; set; } = "hq";
 
     /// <summary>Sparkplug edge_node_id (the gateway, e.g. <c>gw01</c>).</summary>
@@ -86,8 +86,8 @@ public sealed class Device
     public string? Description { get; set; }
 
     /// <summary>
-    /// The graph node the data points are about (metric property <c>gaecoNodeId</c>, UC-12 2.6). Mock only;
-    /// a real gateway does not know it and its data points are assigned in the app (A1).
+    /// The graph node the data points are about (metric property <c>gaecoNodeId</c>). Mock only;
+    /// a real gateway does not know it and its data points are assigned in the app.
     /// </summary>
     public string? GaecoNodeId { get; set; }
 
@@ -98,7 +98,7 @@ public sealed class Device
     /// <summary>Seconds between DDATA; null = scenario default.</summary>
     public double? IntervalSeconds { get; set; }
 
-    /// <summary>Simulated outages: DDEATH, then a new DBIRTH (UC-12 A3).</summary>
+    /// <summary>Simulated outages: DDEATH, then a new DBIRTH.</summary>
     public Outage? Outage { get; set; }
 }
 
